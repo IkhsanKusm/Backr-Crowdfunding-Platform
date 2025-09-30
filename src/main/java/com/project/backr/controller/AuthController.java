@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/auth") // Base URL untuk semua endpoint di controller ini
 @RequiredArgsConstructor
-
 public class AuthController {
     private final AuthService authService;
 

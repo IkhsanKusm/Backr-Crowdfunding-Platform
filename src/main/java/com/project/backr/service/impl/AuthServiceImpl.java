@@ -60,5 +60,6 @@ public class AuthServiceImpl implements AuthService {
                 .role(user.getRole().name())
                 .token(token)
                 .build();
+
     }
 }
