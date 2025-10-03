@@ -20,11 +20,18 @@ public class JwtService {
     public String generateToken(User user) {
         Algorithm algorithm = Algorithm.HMAC256(secretKey.getBytes());
         return JWT.create()
-                .withSubject(user.getId())
+                .withSubject(user.getEmail())
                 .withClaim("role", user.getRole().name())
                 .withIssuedAt(Instant.now())
                 .withExpiresAt(Instant.now().plusMillis(jwtExpiration))
                 .sign(algorithm);
+    }
+
+    public String extractEmail(String token) {
+        Algorithm algorithm = Algorithm.HMAC256(secretKey.getBytes());
+        JWTVerifier verifier = JWT.require(algorithm).build();
+        DecodedJWT decodedJWT = verifier.verify(token);
+        return decodedJWT.getSubject();
     }
 
     public boolean verifyJwtToken(String token) {
@@ -32,12 +39,5 @@ public class JwtService {
         JWTVerifier verifier = JWT.require(algorithm).build();
         DecodedJWT decodedJWT = verifier.verify(token);
         return decodedJWT.getSubject() != null;
-    }
-
-    public String getUserIdByToken(String token) {
-        Algorithm algorithm = Algorithm.HMAC256(secretKey.getBytes());
-        JWTVerifier verifier = JWT.require(algorithm).build();
-        DecodedJWT decodedJWT = verifier.verify(token);
-        return decodedJWT.getSubject();
     }
 }

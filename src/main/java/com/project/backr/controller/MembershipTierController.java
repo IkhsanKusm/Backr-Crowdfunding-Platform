@@ -7,19 +7,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/tiers")
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 public class MembershipTierController {
     private final MembershipTierService tierService;
-
-    // Constructor injection
-    public MembershipTierController(MembershipTierService tierService) {
-        this.tierService = tierService;
-    }
 
     @PostMapping
     public ResponseEntity<TierResponse> createTier(@RequestBody TierRequest request) {

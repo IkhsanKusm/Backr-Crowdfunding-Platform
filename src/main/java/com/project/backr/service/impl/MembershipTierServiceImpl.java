@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -50,17 +49,43 @@ public class MembershipTierServiceImpl implements MembershipTierService {
         return tiers.stream().map(this::mapToResponse).collect(Collectors.toList());
     }
 
+// Di dalam kelas MembershipTierServiceImpl.java
+
     @Override
     public TierResponse updateTier(String tierId, TierRequest request) {
-        // Logika untuk update tier (memerlukan validasi kepemilikan)
-        // Implementasi akan serupa dengan create dan delete
-        return null; // Placeholder
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User creator = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("Creator not found"));
+
+        MembershipTier tier = tierRepository.findById(tierId)
+                .orElseThrow(() -> new RuntimeException("Tier not found"));
+
+        // Validasi kepemilikan: pastikan kreator yang login adalah pemilik tier ini
+        if (!tier.getCreator().getId().equals(creator.getId())) {
+            throw new RuntimeException("You are not authorized to update this tier");
+        }
+
+        tier.setName(request.getName());
+        tier.setPrice(request.getPrice());
+        tier.setDescription(request.getDescription());
+        tierRepository.save(tier);
+
+        return mapToResponse(tier);
     }
 
     @Override
     public void deleteTier(String tierId) {
-        // Logika untuk delete tier (memerlukan validasi kepemilikan)
-        // Implementasi akan serupa dengan create dan update
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        User creator = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("Creator not found"));
+
+        MembershipTier tier = tierRepository.findById(tierId)
+                .orElseThrow(() -> new RuntimeException("Tier not found"));
+        // Validasi kepemilikan
+        if (!tier.getCreator().getId().equals(creator.getId())) {
+            throw new RuntimeException("You are not authorized to delete this tier");
+        }
+        tierRepository.delete(tier);
     }
 
     private TierResponse mapToResponse(MembershipTier tier) {

@@ -12,14 +12,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/profiles")
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 public class CreatorProfileController {
     private final CreatorProfileService creatorProfileService;
-
-    // Constructor injection
-    public CreatorProfileController(CreatorProfileService creatorProfileService) {
-        this.creatorProfileService = creatorProfileService;
-    }
 
     @GetMapping("/{url}")
     public ResponseEntity<CreatorProfileResponse> getProfileByUrl(@PathVariable String url) {
@@ -33,7 +28,7 @@ public class CreatorProfileController {
         return ResponseEntity.ok(updateProfile);
     }
 
-    @PutMapping("/me/picture")
+    @PostMapping("/me/picture")
     public ResponseEntity<CreatorProfileResponse> updateProfilePicture(@RequestParam("file") MultipartFile file) {
         CreatorProfileResponse updatedProfile = creatorProfileService.updateProfilePicture(file);
         return ResponseEntity.ok(updatedProfile);

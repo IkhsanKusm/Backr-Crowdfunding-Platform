@@ -6,7 +6,6 @@ import com.project.backr.service.FileStorageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.util.Map;
 
@@ -20,7 +19,6 @@ public class FileStorageServiceImpl implements FileStorageService {
         try {
             // Melakukan proses upload ke Cloudinary
             Map<?, ?> uploadResult = cloudinary.uploader().upload(file.getBytes(), ObjectUtils.emptyMap());
-
             // Mengambil URL secure dari hasil upload
             return uploadResult.get("secure_url").toString();
         } catch (IOException e) {

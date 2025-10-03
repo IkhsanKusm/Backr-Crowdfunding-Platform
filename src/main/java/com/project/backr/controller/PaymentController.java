@@ -15,14 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/payments")
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 public class PaymentController {
     private final PaymentService paymentService;
-
-    // Constructor injection
-    public PaymentController(PaymentService paymentService) {
-        this.paymentService = paymentService;
-    }
 
     @PostMapping("/support/subscribe")
     public ResponseEntity<PaymentResponse> createSubscriptionPayment(@RequestBody SubscriptionRequest request) {
@@ -30,7 +25,7 @@ public class PaymentController {
         return new ResponseEntity<>(paymentResponse, HttpStatus.CREATED);
     }
 
-    // Endpoint untuk donasi (Tip) bisa ditambahkan di sini dengan logika serupa
+    // Endpoint untuk donasi (Tip) dengan logika serupa
     @PostMapping("/support/tip")
     public ResponseEntity<PaymentResponse> createDonationPayment(@RequestBody SupportRequest request) {
         PaymentResponse paymentResponse = paymentService.createDonationPayment(request);
